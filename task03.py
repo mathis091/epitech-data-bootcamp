@@ -23,10 +23,11 @@ class Budget:
             else:
                 print(f"You spent {abs(transaction):.2f} euros")
 
-myBudget = Budget()
-myBudget.add_transactions([512,42.08, -12, 0])
-myBudget.add_transactions([-9000, 0, 2])
+if __name__ == "__main__":
+    myBudget = Budget()
+    myBudget.add_transactions([512,42.08, -12, 0])
+    myBudget.add_transactions([-9000, 0, 2])
 
-myBudget.print_transactions()
-print('---')
-myBudget.print_sorted_transactions()
+    myBudget.print_transactions()
+    print('---')
+    myBudget.print_sorted_transactions()

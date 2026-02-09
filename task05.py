@@ -2,7 +2,7 @@ import json
 
 class Budget:
     def __init__(self, json_path=None):
-        self._transactions = []
+        self._transactions = {}
 
         if json_path is not None:
             with open(json_path, 'r') as file:
@@ -16,20 +16,45 @@ class Budget:
                 for entry in data["transactions"]:
                     category = entry["category"]
                     values = entry["values"]
+                    # print(category)
+                    # print(values)
 
-                self._transactions.extend(data["transactions"])                
+                    filtered_values = [value for value in values if value != 0]
+                    # print(filtered_values)
+
+                    if category not in self._transactions:
+                        self._transactions[category] = []
+                    self._transactions[category].extend(filtered_values)
+
+                # print(self._transactions)                
 
     def add_transactions(self, amounts):
         self._transactions.extend(amounts)
     
-    def print_transactions(self):
-        for transaction in self._transactions:
-            if transaction == 0:
-                continue
-            elif transaction > 0:
-                print(f"You received {transaction:.2f} euros")
-            else:
-                print(f"You spent {abs(transaction):.2f} euros")
+    def print_transactions(self, category=None):
+        if category is not None:
+            transactions = self._transactions.get(category)
+            for transaction in transactions:
+                if transaction == 0:
+                    continue
+                elif transaction > 0:
+                    print(f"You received {transaction:.2f} euros")
+                else:
+                    print(f"You spent {abs(transaction):.2f} euros")
+        else:
+            categories = sorted(self._transactions.keys())
+            for category in categories:
+                if len(self._transactions[category]) == 0:
+                    continue
+                else:
+                    print(f"[{category}]")
+                    for transaction in self._transactions[category]:
+                        if transaction == 0:
+                            continue
+                        elif transaction > 0:
+                            print(f"You received {transaction:.2f} euros")
+                        else:
+                            print(f"You spent {abs(transaction):.2f} euros")
 
     def print_sorted_transactions(self):
         for transaction in sorted(self._transactions):
@@ -40,6 +65,11 @@ class Budget:
             else:
                 print(f"You spent {abs(transaction):.2f} euros")
 
+    def get_categories(self):
+        return self._transactions
 
-myBudget = Budget('transactions.json')
-myBudget.print_transactions()
+if __name__ == "__main__":
+    myBudget = Budget('transactions.json')
+    # myBudget.print_transactions(category="transportation")
+    myBudget.print_transactions()
+    # print(myBudget.get_categories())

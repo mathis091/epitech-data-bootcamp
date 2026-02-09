@@ -7,4 +7,5 @@ def print_sorted_transactions(transactions):
         else:
             print(f"You spent {abs(transaction):.2f} euros")
 
-print_sorted_transactions([512 , 34 , -123 , 0, 42.08 , -1])
+if __name__ == "__main__":
+    print_sorted_transactions([512 , 34 , -123 , 0, 42.08 , -1])

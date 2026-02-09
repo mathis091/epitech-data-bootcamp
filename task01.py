@@ -7,4 +7,5 @@ def print_transactions(transactions):
         else:
             print(f"You spent {abs(transaction):.2f} euros")
 
-print_transactions([1 , -1, 2, 0, 42.08])
+if __name__ == "__main__":
+    print_transactions([1 , -1, 2, 0, 42.08])

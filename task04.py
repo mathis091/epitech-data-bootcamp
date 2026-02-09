@@ -36,5 +36,6 @@ class Budget:
             else:
                 print(f"You spent {abs(transaction):.2f} euros")
 
-myBudget = Budget('transactions.json')
-myBudget.print_transactions()
+if __name__ == "__main__":
+    myBudget = Budget('transactions.json')
+    myBudget.print_transactions()
