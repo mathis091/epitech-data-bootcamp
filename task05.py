@@ -43,10 +43,16 @@ class Budget:
                     print(f"You spent {abs(transaction):.2f} euros")
         else:
             categories = sorted(self._transactions.keys())
+            first_printed = True
+
             for category in categories:
                 if len(self._transactions[category]) == 0:
                     continue
                 else:
+                    if not first_printed:
+                        print()
+                    first_printed = False
+
                     print(f"[{category}]")
                     for transaction in self._transactions[category]:
                         if transaction == 0:
@@ -56,20 +62,46 @@ class Budget:
                         else:
                             print(f"You spent {abs(transaction):.2f} euros")
 
-    def print_sorted_transactions(self):
-        for transaction in sorted(self._transactions):
-            if transaction == 0:
-                continue
-            elif transaction > 0:
-                print(f"You received {transaction:.2f} euros")
-            else:
-                print(f"You spent {abs(transaction):.2f} euros")
+    def print_sorted_transactions(self, category=None):
+        if category is not None:
+            transactions = self._transactions.get(category)
+            for transaction in sorted(transactions):
+                if transaction == 0:
+                    continue
+                elif transaction > 0:
+                    print(f"You received {transaction:.2f} euros")
+                else:
+                    print(f"You spent {abs(transaction):.2f} euros")
+        else:
+            categories = sorted(self._transactions.keys())
+            first_printed = True
 
+            for category in categories:
+                if len(self._transactions[category]) == 0:
+                    continue
+                else:
+                    if not first_printed:
+                        print()
+                    first_printed = False
+
+                    print(f"[{category}]")
+                    for transaction in self._transactions[category]:
+                        if transaction == 0:
+                            continue
+                        elif transaction > 0:
+                            print(f"You received {transaction:.2f} euros")
+                        else:
+                            print(f"You spent {abs(transaction):.2f} euros")
+        
     def get_categories(self):
         return self._transactions
 
 if __name__ == "__main__":
     myBudget = Budget('transactions.json')
     # myBudget.print_transactions(category="transportation")
-    myBudget.print_transactions()
+    # myBudget.print_transactions()
     # print(myBudget.get_categories())
+    for category in myBudget.get_categories():
+        myBudget.print_sorted_transactions(category)
+    print('---')
+    myBudget.print_transactions()
