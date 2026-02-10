@@ -97,7 +97,7 @@ class Budget:
         return sorted(self._transactions)
 
 if __name__ == "__main__":
-    myBudget = Budget('test.json')
+    myBudget = Budget('transactions.json')
     # myBudget.print_transactions(category="transportation")
     # myBudget.print_transactions()
     print(myBudget.get_categories())

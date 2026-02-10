@@ -13,7 +13,7 @@ class Budget:
                 if not isinstance(data["transactions"], list):
                     raise ValueError
 
-                self._transactions.extend(data["transactions"])                
+                self._transactions.extend(data["transactions"])             
 
     def add_transactions(self, amounts):
         self._transactions.extend(amounts)

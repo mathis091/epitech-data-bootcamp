@@ -97,16 +97,25 @@ class Budget:
                             print(f"You spent {abs(transaction):.2f} euros")
         
     def get_categories(self):
-        return self._transactions
+        return sorted(self._transactions)
     
     def save_transactions(self, json_path):
+        categories = self.get_categories()
+        filtered_categories = [category for category in categories if len(self._transactions[category]) > 0]
+        
         data = {"transactions": []}
+        for category in filtered_categories:
+            data["transactions"].append({"category": category, "values": self._transactions[category]})
+        
+        with open(json_path, 'w') as file:
+            json.dump(data, file, indent=4)
+        
 
 if __name__ == "__main__":
     myBudget = Budget('transactions.json')
     # myBudget.print_transactions(category="transportation")
     # myBudget.print_transactions()
-    print(myBudget.get_categories())
+    # print(myBudget.get_categories())
     # for category in myBudget.get_categories():
     #     myBudget.print_sorted_transactions(category)
     # print('---')
@@ -114,3 +123,5 @@ if __name__ == "__main__":
 
     myBudget.add_transactions([0,0,0], "new_category")
     myBudget.print_transactions()
+
+    myBudget.save_transactions('test.json')
