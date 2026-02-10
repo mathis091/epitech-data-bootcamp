@@ -4,7 +4,7 @@ class Athlete:
         self._country = country
         self._birthdate = birthdate
         
-        self._records = {"Roi des Alpes": 1, "Roi des Pyrénées": 2, "Roi des Apennins": 3}
+        self._records = {}
 
     def add_record(self, championship_name, rank):
         if len(championship_name) == 0:
@@ -16,21 +16,25 @@ class Athlete:
     def print(self):
         print(f"My name is {self._name}, from {self._country}.")
         print(f"My birthdate is {self._birthdate}.")
-        if not len(self._records) == 0:
+        if len(self._records) >= 1:
             print("My records are:")
             for championship, rank in sorted(self._records.items()):
                 print(f"Rank {rank} at the {championship}")
 
-    def setName(self, new_name: str):
+    def setName(self, new_name):
         if len(new_name) == 0:
             raise ValueError("name cannot be empty")
         self._name = new_name
 
     def setCountry(self, new_country):
-        pass
+        if len(new_country) == 0:
+            raise ValueError("country cannot be empty")
+        self._country = new_country
 
     def setBirthdate(self, new_birthdate):
-        pass
+        if len(new_birthdate) == 0:
+            raise ValueError("birthdate cannot be empty")
+        self._birthdate = new_birthdate
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")

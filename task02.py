@@ -4,7 +4,7 @@ class Athlete:
         self._country = country
         self._birthdate = birthdate
         
-        self._records = {"Roi des Alpes": 1, "Roi des Pyrénées": 2, "Roi des Apennins": 3}
+        self._records = {}
 
     def add_record(self, championship_name, rank):
         if len(championship_name) == 0:
@@ -16,13 +16,13 @@ class Athlete:
     def print(self):
         print(f"My name is {self._name}, from {self._country}.")
         print(f"My birthdate is {self._birthdate}.")
-        if not len(self._records) == 0:
+        if len(self._records) >= 1:
             print("My records are:")
             for championship, rank in sorted(self._records.items()):
                 print(f"Rank {rank} at the {championship}")
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
-    athlete.add_record("Roi du caca", 1)
-    athlete.add_record("Roi du caca", 10)
+    # athlete.add_record("Roi du caca", 1)
+    # athlete.add_record("Roi du caca", 10)
     athlete.print()
