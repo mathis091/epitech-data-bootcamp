@@ -9,6 +9,14 @@
             ]
         },
         {
+            "category": "new_category",
+            "values": [
+                230,
+                12.5,
+                -60
+            ]
+        },
+        {
             "category": "transportation",
             "values": [
                 -1

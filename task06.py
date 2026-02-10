@@ -127,7 +127,7 @@ if __name__ == "__main__":
     # print('---')
     # myBudget.print_transactions()
 
-    myBudget.add_transactions([0,0,0], "new_category")
+    myBudget.add_transactions([230,12.5,-60], "new_category")
     myBudget.print_transactions()
 
     myBudget.save_transactions('test.json')

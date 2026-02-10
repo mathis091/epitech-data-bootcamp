@@ -9,7 +9,6 @@ def main():
     try:
         myBudget = Budget(args.json_path)
     except (FileNotFoundError):
-        print("no crash man cool\n")
         myBudget = Budget()
 
     while True:
@@ -25,16 +24,20 @@ def main():
                 continue
 
             value = input("Value: ")
-            if not value.isdigit():
+            try:
+                value = float(value)
+                if value.is_integer():
+                    value = int(value)
+
+                myBudget.add_transactions([value], category)
+                print("Transaction added")
+            except ValueError:
                 print("Invalid value")
                 continue
-            
-            myBudget.add_transactions([float(value)], category)
-            print("Transaction added")
     
         elif choice == "3":
             if all(len(values)== 0 for values in myBudget._transactions.values()):
-                print("No transactions to display")
+                print("No transactions")
             else:
                 myBudget.print_transactions()
         elif choice == "4":
