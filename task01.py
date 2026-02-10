@@ -15,7 +15,7 @@ class Athlete:
 
     def print(self):
         print(f"My name is {self.name}, from {self.country}.")
-        print(f"My birthdate is {self.birthdate}.")
+        print(f"My birth date is {self.birthdate}.")
         if len(self.records) >= 1:
             print("My records are:")
             for championship, rank in sorted(self.records.items()):
