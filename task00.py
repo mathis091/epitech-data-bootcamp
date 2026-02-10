@@ -8,7 +8,7 @@ def multiply10(x):
     return x * 10
 
 def getSecondMax(numbers):
-    sorted_numbers = sorted(numbers, reverse=True)
+    sorted_numbers = sorted(set(numbers), reverse=True)
     if len(sorted_numbers) < 2:
         raise ValueError("The list must contain at least two numbers.")
     return sorted_numbers[1]

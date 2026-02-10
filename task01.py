@@ -1,14 +1,6 @@
-def multiply(a, b):
-    return a * b
+class Athlete:
+    def __init__(self, name, country, birthdate):
+        pass
 
-def multiply2(x):
-    return x * 2
-
-def multiply10(x):
-    return x * 10
-
-def getSecondMax(numbers):
-    sorted_numbers = sorted(numbers, reverse=True)
-    if len(sorted_numbers) < 2:
-        raise ValueError("The list must contain at least two numbers.")
-    return sorted_numbers[1]
+    def add_record(championship_name, rank):
+        pass
