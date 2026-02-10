@@ -42,21 +42,35 @@ class Competition:
         self._athletes = []
 
     def add_athlete(self, athlete):
-        pass
+        if not isinstance(athlete, Athlete):
+            raise TypeError("athlete must be an instance of Athlete")
+        if not athlete in self._athletes:
+            self._athletes.append(athlete)
 
     def exclude(self, athlete):
-        pass
+        if athlete in self._athletes:
+            self._athletes.remove(athlete)
 
     def rank(self, rank):
-        pass
+        if athlete not in self._athletes:
+            raise ValueError("athlete must be engaged in the competition")
+        if not rank.isdigit() or int(rank) < 1:
+            raise ValueError("rank must be an integer >= 1")
+        
+        athlete.add_record(self._name, rank)
 
     def print(self):
-        pass
+        if len(self._athletes) == 0:
+            print(f"The {self._name} has no athlete.")
+        else:
+            print(f"{len(self._athletes)} athlete(s) engaged in the {self._name}:")
+            for athlete in sorted(self._athletes, key=lambda a: a._name):
+                print(f"· {athlete._name} ({athlete._birthdate}) from {athlete._country}")
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
-    athlete.add_record("Roi du caca", 1)
-    athlete.add_record("Roi du caca", 10)
-    athlete.print()
-    athlete.setName([1,2,4])
-    athlete.print()
+    pon = Athlete("Pon Pon", "Bora Bora", "01-01-2000")
+    competition = Competition("EWC")
+    competition.add_athlete(pon)
+    competition.add_athlete(athlete)
+    competition.print()
