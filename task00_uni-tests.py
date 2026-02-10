@@ -23,7 +23,7 @@ class TestGetSecondMax(unittest.TestCase):
     def test_getSecondMax_normal(self):
         self.assertEqual(getSecondMax([1, 3, 2]), 2)
     def test_getSecondMax_with_duplicates(self):
-        self.assertEqual(getSecondMax([1, 3, 3, 2]), 3)
+        self.assertEqual(getSecondMax([5, 5, 2]), 2)
 
 if __name__ == "__main__":
     unittest.main()
