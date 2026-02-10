@@ -72,12 +72,11 @@ class Competition:
         for athlete in self._athletes:
             if self._name in athlete._records:
                 ranked_athletes.append((athlete, athlete._records[self._name]))
-        print(ranked_athletes)
 
         if len(ranked_athletes) == 0:
             print(f"The {self._name} has no ranking yet.")
         else:
-            ranked_athletes.sort(key=lambda x: x[1])
+            ranked_athletes.sort(key=lambda x: (x[1], x[0]._name))
 
             print(f"The {self._name} ranking are:")
             for athlete, rank in ranked_athletes:
@@ -89,6 +88,7 @@ if __name__ == "__main__":
     competition = Competition("EWC")
     competition.add_athlete(pon)
     competition.add_athlete(athlete)
+    pon.add_record("EWC", 1)
     athlete.add_record("EWC", 1)
     competition.print()
     competition.get_ranking()
