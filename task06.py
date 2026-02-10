@@ -99,6 +99,12 @@ class Budget:
     def get_categories(self):
         return sorted(self._transactions)
     
+    def get_balance(self):
+        balance = 0
+        for category in self._transactions:
+            balance += sum(self._transactions[category])
+        return f"{balance:.2f}"
+    
     def save_transactions(self, json_path):
         categories = self.get_categories()
         filtered_categories = [category for category in categories if len(self._transactions[category]) > 0]
@@ -125,3 +131,4 @@ if __name__ == "__main__":
     myBudget.print_transactions()
 
     myBudget.save_transactions('test.json')
+    print(f"Balance: {myBudget.get_balance()} euros")
