@@ -91,7 +91,7 @@ class Budget:
                     first_printed = False
 
                     print(f"[{category}]")
-                    for transaction in self._transactions[category]:
+                    for transaction in sorted(self._transactions[category]):
                         if transaction == 0:
                             continue
                         elif transaction > 0:
@@ -111,3 +111,4 @@ if __name__ == "__main__":
         myBudget.print_sorted_transactions(category)
     print('---')
     myBudget.print_transactions()
+    myBudget.print_sorted_transactions()
