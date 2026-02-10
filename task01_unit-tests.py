@@ -9,6 +9,7 @@ class TestAddRecord(unittest.TestCase):
         athlete = Athlete("Test", "Country", "01-01-2000")
         athlete.add_record("Coupe", 1)
         self.assertEqual(athlete.records["Coupe"], 1)
+        
     def test_add_record_update(self):
         athlete = Athlete("Test", "Country", "01-01-2000")
         athlete.add_record("Coupe", 1)
