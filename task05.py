@@ -94,13 +94,13 @@ class Budget:
                             print(f"You spent {abs(transaction):.2f} euros")
         
     def get_categories(self):
-        return self._transactions
+        return sorted(self._transactions)
 
 if __name__ == "__main__":
-    myBudget = Budget('transactions.json')
+    myBudget = Budget('test.json')
     # myBudget.print_transactions(category="transportation")
     # myBudget.print_transactions()
-    # print(myBudget.get_categories())
+    print(myBudget.get_categories())
     for category in myBudget.get_categories():
         myBudget.print_sorted_transactions(category)
     print('---')

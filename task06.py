@@ -98,12 +98,15 @@ class Budget:
         
     def get_categories(self):
         return self._transactions
+    
+    def save_transactions(self, json_path):
+        data = {"transactions": []}
 
 if __name__ == "__main__":
     myBudget = Budget('transactions.json')
     # myBudget.print_transactions(category="transportation")
     # myBudget.print_transactions()
-    # print(myBudget.get_categories())
+    print(myBudget.get_categories())
     # for category in myBudget.get_categories():
     #     myBudget.print_sorted_transactions(category)
     # print('---')
