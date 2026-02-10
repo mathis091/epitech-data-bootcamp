@@ -1,17 +1,6 @@
 {
     "transactions": [
-        {
-            "category": "Popo",
-            "values": [
-                22.0,
-                3.0
-            ]
-        },
-        {
-            "category": "popo",
-            "values": [
-                3.0
-            ]
-        }
+        { "category": "income", "values": [1 , 42.08 , 2] },
+        { "category": "transportation", "values": [ -1] }
     ]
 }
