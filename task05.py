@@ -33,6 +33,9 @@ class Budget:
     
     def print_transactions(self, category=None):
         if category is not None:
+            if category not in self._transactions:
+                raise KeyError
+            
             transactions = self._transactions.get(category)
             for transaction in transactions:
                 if transaction == 0:
@@ -64,6 +67,9 @@ class Budget:
 
     def print_sorted_transactions(self, category=None):
         if category is not None:
+            if category not in self._transactions:
+                raise KeyError
+            
             transactions = self._transactions.get(category)
             for transaction in sorted(transactions):
                 if transaction == 0:

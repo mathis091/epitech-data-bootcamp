@@ -6,7 +6,11 @@ def main():
     parser.add_argument("json_path")
     args = parser.parse_args()
 
-    myBudget = Budget(args.json_path)
+    try:
+        myBudget = Budget(args.json_path)
+    except (FileNotFoundError):
+        print("no crash man cool\n")
+        myBudget = Budget()
 
     while True:
         print("Choose between:\n1 - consult my balance\n2 - add new transaction\n3 - consult your transactions history\n4 - quit")
