@@ -51,7 +51,7 @@ class Competition:
         if athlete in self._athletes:
             self._athletes.remove(athlete)
 
-    def rank(self, rank):
+    def rank(self, athlete, rank):
         if athlete not in self._athletes:
             raise ValueError("athlete must be engaged in the competition")
         if not rank.isdigit() or int(rank) < 1:

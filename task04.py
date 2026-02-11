@@ -51,7 +51,7 @@ class Competition:
         if athlete in self._athletes:
             self._athletes.remove(athlete)
 
-    def rank(self, rank):
+    def rank(self, athlete, rank):
         if athlete not in self._athletes:
             raise ValueError("athlete must be engaged in the competition")
         if not rank.isdigit() or int(rank) < 1:
@@ -65,7 +65,7 @@ class Competition:
         else:
             print(f"{len(self._athletes)} athlete(s) engaged in the {self._name}:")
             for athlete in sorted(self._athletes, key=lambda a: a._name):
-                print(f"· {athlete._name} ({athlete._birthdate}) from {athlete._country}")
+                print(f"{athlete._name} ({athlete._birthdate}) from {athlete._country}")
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
