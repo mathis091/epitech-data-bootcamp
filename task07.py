@@ -1,4 +1,6 @@
-class Athlete:
+from abc import ABC, abstractmethod
+
+class Athlete(ABC):
     def __init__(self, name, country, birthdate):
         self._name = name
         self._country = country
@@ -13,6 +15,7 @@ class Athlete:
             raise ValueError("rank must be a integer")
         self._records[championship_name] = rank
 
+    @abstractmethod
     def print(self):
         print(f"My name is {self._name}, from {self._country}.")
         print(f"My birth date is {self._birthdate}.")
@@ -115,15 +118,15 @@ class MMAFighterAthlete(FighterAthlete):
         print(f"As a MMA fighter athlete: I have {self.wins} wins, {self.draws} draws, {self.loss} loss. I fight in the organizations: [{orgs}].")
 
 if __name__ == "__main__":
-    athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
-    pon = Athlete("Pon Pon", "Bora Bora", "01-01-2000")
-    competition = Competition("EWC")
-    competition.add_athlete(pon)
-    competition.add_athlete(athlete)
-    pon.add_record("EWC", 1)
-    pon.add_record("WC", 1)
-    athlete.add_record("EWC", 1)
-    competition.print()
-    competition.get_ranking()
+    # athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
+    # pon = Athlete("Pon Pon", "Bora Bora", "01-01-2000")
+    # competition = Competition("EWC")
+    # competition.add_athlete(pon)
+    # competition.add_athlete(athlete)
+    # pon.add_record("EWC", 1)
+    # pon.add_record("WC", 1)
+    # athlete.add_record("EWC", 1)
+    # competition.print()
+    # competition.get_ranking()
     zeb = MMAFighterAthlete("Zeb", "USA", "01-01-1990", wins=10, draws=2, loss=3, organizations=["UFC", "Bellator"])
     zeb.print()
