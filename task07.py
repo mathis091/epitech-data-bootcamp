@@ -57,7 +57,7 @@ class Competition:
     def rank(self, athlete, rank):
         if athlete not in self._athletes:
             raise ValueError("athlete must be engaged in the competition")
-        if not rank.isdigit() or int(rank) < 1:
+        if int(rank) < 1:
             raise ValueError("rank must be an integer >= 1")
         
         athlete.add_record(self._name, rank)
