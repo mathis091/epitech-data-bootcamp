@@ -105,8 +105,14 @@ class FighterAthlete(Athlete):
         
 
 class MMAFighterAthlete(FighterAthlete):
-    def __init__(self, organizations=[]):
-        self.organizations = organizations
+    def __init__(self, name, country, birthdate, wins=0, draws=0, loss=0, organizations=None):
+        super().__init__(name, country, birthdate, wins, draws, loss)
+        self.organizations = organizations if organizations is not None else []
+    
+    def print(self):
+        Athlete.print(self)
+        orgs = ", ".join(self.organizations)
+        print(f"As a MMA fighter athlete: I have {self.wins} wins, {self.draws} draws, {self.loss} loss. I fight in the organizations: {orgs}.")
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
@@ -118,5 +124,5 @@ if __name__ == "__main__":
     athlete.add_record("EWC", 1)
     competition.print()
     competition.get_ranking()
-    zeb = SoccerAthlete("Zeb", "France", "01-01-1990", "PSG", "defender")
+    zeb = MMAFighterAthlete("Zeb", "USA", "01-01-1990", wins=10, draws=2, loss=3, organizations=["UFC", "Bellator"])
     zeb.print()
