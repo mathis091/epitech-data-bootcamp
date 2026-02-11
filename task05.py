@@ -65,7 +65,7 @@ class Competition:
         else:
             print(f"{len(self._athletes)} athlete(s) engaged in the {self._name}:")
             for athlete in sorted(self._athletes, key=lambda a: a._name):
-                print(f"· {athlete._name} ({athlete._birthdate}) from {athlete._country}")
+                print(f"{athlete._name} ({athlete._birthdate}) from {athlete._country}")
 
     def get_ranking(self):
         ranked_athletes = []
