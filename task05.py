@@ -78,7 +78,7 @@ class Competition:
         else:
             ranked_athletes.sort(key=lambda x: (x[1], x[0]._name))
 
-            print(f"The {self._name} ranking are:")
+            print(f"The {self._name} rankings are:")
             for athlete, rank in ranked_athletes:
                 print(f"Rank {rank}: {athlete._name} from {athlete._country} ({athlete._birthdate})")
 
