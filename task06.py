@@ -112,7 +112,7 @@ class MMAFighterAthlete(FighterAthlete):
     def print(self):
         Athlete.print(self)
         orgs = ", ".join(self.organizations)
-        print(f"As a fighter athlete: I have {self.wins} wins, {self.draws} draws, {self.loss} loss. I fight in the organizations: [{orgs}].")
+        print(f"As a fighter athlete: I have {self.wins} wins, {self.draws} draws, {self.loss} loss and I fight MMA in the organizations [{orgs}].")
 
 if __name__ == "__main__":
     athlete = Athlete("Leo Bellard", "Roumanie", "07-08-2007")
