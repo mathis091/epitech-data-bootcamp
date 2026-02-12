@@ -5,5 +5,5 @@ dotenv.load_dotenv(".env")
 TOKEN = os.getenv("MY_TOKEN")
 
 
-from task02 import groups_count
-print(groups_count(str(TOKEN)))
+from task03 import groups_dict
+print(groups_dict(str(TOKEN)))
