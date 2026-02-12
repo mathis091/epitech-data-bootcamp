@@ -13,9 +13,15 @@ def display_shared_peace_NP(db):
             for laureate in laureates:
                 firstname = laureate.get("firstname", "")
                 surname = laureate.get("surname", "")
-                full_name = f"{firstname} {surname}".strip()
+
+                if surname:
+                    full_name = f"{firstname} {surname}"
+                else:
+                    full_name = firstname
 
                 names.append(full_name)
+
+            names.sort()
 
             results.append((nobel_year, names))
             

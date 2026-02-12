@@ -12,8 +12,8 @@ db = get_db("localhost", 27017, "nobel_database")
 
 # display_countries(db)
 
-# display_shared_peace_NP(db)
+display_shared_peace_NP(db)
 
 # display_French_NB(db)
 
-display_multiple_laureates(db)
+# display_multiple_laureates(db)
