@@ -7,4 +7,7 @@ def my_mail(token: str):
     response = requests.get(url, headers=headers)
     if response.status_code == 200:
         data = response.json()
-        return data.get("mail")
+        if data.get("mail") is not None:
+            return data.get("mail")
+        else:
+            return data.get("userPrincipalName")
