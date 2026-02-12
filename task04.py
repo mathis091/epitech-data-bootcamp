@@ -1,6 +1,3 @@
-from tkinter.font import names
-
-
 def display_shared_peace_NP(db):
     
     prizes = db.prizes.find({"category": "peace"})
