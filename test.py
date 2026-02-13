@@ -5,5 +5,5 @@ dotenv.load_dotenv(".env")
 TOKEN = os.getenv("MY_TOKEN")
 
 
-from task01 import my_mail
-print(my_mail(str(TOKEN)))
+from task04 import my_teams
+print(my_teams(str(TOKEN)))

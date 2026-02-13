@@ -7,4 +7,6 @@ def groups_count(token: str):
     response = requests.get(url, headers=headers)
     if response.status_code == 200:
         data = response.json()
-        return data.get("@odata.count")
+        
+        count = len(data.get("value", []))
+        return count
