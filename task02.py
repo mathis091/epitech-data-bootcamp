@@ -1,8 +1,8 @@
 def get_towns(df, department = None):
     if department is not None:
-        department_filtered = df[df["Nom du département"].astype(str) == str(department)]
+        department_filtered = df[df["Code INSEE du département"].astype(str) == str(department)]
 
-        if department not in df["Nom du département"].astype(str).unique():
+        if department not in df["Code INSEE du département"].astype(str).unique():
             return []
     else:
         department_filtered = df
