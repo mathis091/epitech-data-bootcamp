@@ -6,8 +6,13 @@ def insert_countries(json_file, db_path):
     
     countries = set()
     for laureate in data["laureates"]:
-        for prize in laureate["prizes"]:
-            countries.add(prize["category"])
+        birth_country = laureate.get("bornCountry", "")
+        birth_code = laureate.get("bornCountryCode", "")
+
+        death
+
+        if birth_country and birth_code:
+            countries.add((birth_code, birth_country))
     
     con = sqlite3.connect(db_path)
     cur = con.cursor()
