@@ -9,16 +9,19 @@ def insert_countries(json_file, db_path):
         birth_country = laureate.get("bornCountry", "")
         birth_code = laureate.get("bornCountryCode", "")
 
-        death
+        death_country = laureate.get("diedCountry", "")
+        death_code = laureate.get("diedCountryCode", "")
 
         if birth_country and birth_code:
             countries.add((birth_code, birth_country))
+        if death_country and death_code:
+            countries.add((death_code, death_country))
     
     con = sqlite3.connect(db_path)
     cur = con.cursor()
     
     for country in countries:
-        cur.execute("INSERT INTO country (name) VALUES (?)", (country,))
+        cur.execute("INSERT INTO country (code, name) VALUES (?, ?)", country)
     
     con.commit()
     con.close()
