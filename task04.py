@@ -36,4 +36,4 @@ def get_prices(
             "price": float(row["Valeur foncière"])
         })
 
-    return results
+    return {"prices": results}
