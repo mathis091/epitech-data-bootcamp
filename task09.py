@@ -11,8 +11,8 @@ df = make_dataframe("real_estate.csv")
 def prices_by_department():
     department = request.args.get('department')
     property_type = request.args.get('property_type')
-    min_surface = request.args.get('min_surface')
-    max_surface = request.args.get('max_surface')
+    min_surface = request.args.get('min_surface', type=float)
+    max_surface = request.args.get('max_surface', type=float)
     
     prices = get_price_per_sqm_stats(df, department, property_type,min_surface, max_surface)
     
