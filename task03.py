@@ -1,8 +1,9 @@
 import sqlite3
-from task00 import load_json
+import json
 
 def insert_categories(json_file, db_name):
-    data = load_json(json_file)
+    with open(json_file, "r") as f:
+        data = json.load(f)
     
     categories = set()
     for laureate in data["laureates"]:

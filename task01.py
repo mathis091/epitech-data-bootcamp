@@ -1,7 +1,8 @@
-from task00 import load_json
+import json
 
 def display_info():
-    data = load_json("./nobels.json")
+    with open("./nobels.json", "r") as f:
+        data = json.load(f)
     
     categories = set()
     for laureate in data["laureates"]:
