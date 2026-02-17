@@ -11,10 +11,9 @@ def insert_categories(json_file, db_path):
     
     con = sqlite3.connect(db_path)
     cur = con.cursor()
-    cur.execute("CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY, category TEXT)")
 
     for category in categories:
-        cur.execute("INSERT INTO categories (category) VALUES (?)", (category,))
+        cur.execute("INSERT INTO category (name) VALUES (?)", (category,))
     
     con.commit()
     con.close()
