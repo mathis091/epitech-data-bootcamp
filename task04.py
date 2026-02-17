@@ -35,5 +35,5 @@ def get_prices(
             "surface": float(row["Surface réelle du bâti"]),
             "price": float(row["Valeur foncière"])
         })
-
-    return {"prices": results}
+    
+    return {"prices": sorted(results, key=lambda x: x["price"])}
