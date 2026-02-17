@@ -1,7 +1,7 @@
 import sqlite3
 from task00 import load_json
 
-def insert_categories(json_file, db_path):
+def insert_categories(json_file, db_name):
     data = load_json(json_file)
     
     categories = set()
@@ -9,7 +9,7 @@ def insert_categories(json_file, db_path):
         for prize in laureate["prizes"]:
             categories.add(prize["category"])
     
-    con = sqlite3.connect(db_path)
+    con = sqlite3.connect(db_name)
     cur = con.cursor()
 
     for category in categories:

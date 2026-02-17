@@ -1,7 +1,7 @@
 import sqlite3
 from task00 import load_json
 
-def insert_countries(json_file, db_path):
+def insert_countries(json_file, db_name):
     data = load_json(json_file)
     
     countries = set()
@@ -17,7 +17,7 @@ def insert_countries(json_file, db_path):
         if death_country and death_code:
             countries.add((death_code, death_country))
     
-    con = sqlite3.connect(db_path)
+    con = sqlite3.connect(db_name)
     cur = con.cursor()
     
     for country in countries:
