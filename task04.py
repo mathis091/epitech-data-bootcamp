@@ -20,9 +20,12 @@ def insert_countries(json_file, db_name):
     
     con = sqlite3.connect(db_name)
     cur = con.cursor()
+
+    existing_codes = {row[0] for row in cur.execute("SELECT code FROM country")}
     
     for country in sorted(countries):
-        cur.execute("INSERT INTO country (code, name) VALUES (?, ?)", country)
+        if country[0] not in existing_codes:
+            cur.execute("INSERT INTO country (code, name) VALUES (?, ?)", country)
     
     con.commit()
     con.close()
