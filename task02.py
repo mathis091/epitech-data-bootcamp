@@ -6,8 +6,8 @@ def create_database(db_path):
 
     cur.execute("""
         CREATE TABLE IF NOT EXISTS category (
-            id INTEGER PRIMARY KEY,
-            name VARCHAR NOT NULL
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name VARCHAR NOT NULL UNIQUE
         )
     """)
     
