@@ -8,7 +8,7 @@ def download_images(
     output_dir: str = "images",
 ):
     soup = get_html(url)
-    content = soup.find("div", id="mw-content-text") # type: ignore
+    content = soup.find("div", id="mw-content-text")
 
     if soup is None:
         return 0
@@ -18,19 +18,19 @@ def download_images(
     headers = build_headers()
     count = 0
 
-    for img in content.find_all("img"): # type: ignore
+    for img in content.find_all("img"):
         src = img.get("src")
 
-        if src.startswith("//"): # type: ignore
+        if src.startswith("//"):
             src = f"https:{src}"
 
-        filename = os.path.basename(src) # type: ignore
+        filename = os.path.basename(src)
         filepath = os.path.join(output_dir, filename)
 
-        response = requests.get(src, headers=headers) # type: ignore
+        response = requests.get(src, headers=headers)
         
         with open(filepath, "wb") as f:
-            f.write(response.content) # type: ignore
+            f.write(response.content)
 
         count += 1
 

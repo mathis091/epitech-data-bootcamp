@@ -11,10 +11,14 @@ def get_html(
     url = normalize_url(url)
     headers = build_headers()
 
+    last_exeption = None
+
     for attemps in range(retries):
         try:
             response = requests.get(url, headers=headers, timeout=timeout)
             response.raise_for_status()
             return BeautifulSoup(response.text, "html.parser")
-        except requests.RequestException as e:
-            raise e
+        except Exception as e:
+            last_exeption = e
+
+    raise last_exeption
