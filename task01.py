@@ -3,10 +3,10 @@ from bs4 import BeautifulSoup
 from task00 import build_headers, normalize_url
 
 def get_html(
-        url: str,
-        *,
-        timeout: float = 5.0,
-        retries: int = 2,
+    url: str,
+    *,
+    timeout: float = 5.0,
+    retries: int = 2,
 ):
     url = normalize_url(url)
     headers = build_headers()
