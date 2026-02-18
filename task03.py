@@ -14,7 +14,7 @@ def insert_categories(json_file, db_name):
     cur = con.cursor()
 
     for category in sorted(categories):
-        cur.execute("INSERT INTO category (name) VALUES (?)", (category,))
+        cur.execute("INSERT OR IGNORE INTO category (name) VALUES (?)", (category,))
     
     con.commit()
     con.close()
