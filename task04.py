@@ -21,7 +21,7 @@ def insert_countries(json_file, db_name):
     con = sqlite3.connect(db_name)
     cur = con.cursor()
     
-    for country in countries:
+    for country in sorted(countries):
         cur.execute("INSERT INTO country (code, name) VALUES (?, ?)", country)
     
     con.commit()

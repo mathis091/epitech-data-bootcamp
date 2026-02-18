@@ -13,7 +13,7 @@ def insert_categories(json_file, db_name):
     con = sqlite3.connect(db_name)
     cur = con.cursor()
 
-    for category in categories:
+    for category in sorted(categories):
         cur.execute("INSERT INTO category (name) VALUES (?)", (category,))
     
     con.commit()
