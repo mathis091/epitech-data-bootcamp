@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from io import StringIO
 
-from task01 import get_html, build_headers
+from task01 import get_html
 
 def wiki_table_to_df(url):
     soup = get_html(url)
@@ -27,14 +27,15 @@ def wiki_chart(url, n = 5):
     labels_col = df.columns[0]
     values_col = df.columns[1]
 
-    labels = df[labels_col]
-    values = pd.to_numeric(df[values_col])
+    labels = df[labels_col].astype(str)
+    values = pd.to_numeric(df[values_col], errors="coerce")
 
     fig, ax = plt.subplots()
     ax.barh(labels, values)
     ax.set_xlabel(values_col)
-    ax.set_ylabel(labels_col)
     ax.set_title(f"Top {n} {labels_col} by {values_col}")
     plt.show()
+
+    plt.close()
 
     return None
