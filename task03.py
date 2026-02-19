@@ -9,7 +9,4 @@ def scrape_paragraph(url):
     for p in soup.find_all("p"):
         length = p.text.strip()
         if len(length) > 0:
-            return str(p)
-        
-html = scrape_paragraph("https://www.crummy.com/software/BeautifulSoup/bs4/doc/")
-print(html[:30])
+            return str(p)      
