@@ -9,7 +9,7 @@ def count_paragraph_links(url):
     count = 0
 
     for p in soup.find_all("p"):
-        if p.find("a", href=True):
+        for link in p.find_all("a"):
             count += 1
 
     return count
