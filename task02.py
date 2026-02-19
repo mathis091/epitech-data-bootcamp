@@ -12,5 +12,3 @@ def scrape_title(url):
         return ""
     
     return title.text.strip()
-
-print(scrape_title("https://www.wikipedia.org"))

@@ -1,23 +1,40 @@
 import pandas as pd
-from bs4 import BeautifulSoup
+import matplotlib.pyplot as plt
+from io import StringIO
 
-from task01 import get_html
+from task01 import get_html, build_headers
 
 def wiki_table_to_df(url):
     soup = get_html(url)
     table = soup.find("table", class_="wikitable")
-    df = pd.read_html(str(table))[0]
 
-    print(df[0])
-    
+    df = pd.read_html(StringIO(str(table)))[0]
+
     for col in ["Rank", "rank"]:
         if col in df.columns:
             df = df.drop(columns=col)
-    
+
     return df
 
-wiki_table_to_df("https://en.wikipedia.org/wiki/List_of_countries_by_seafood_consumption")
-
 def wiki_chart(url, n = 5):
+    if n <= 0:
+        raise ValueError("n must be a positive integer")
+
+
     df = wiki_table_to_df(url)
-    return df.head(n)
+    df = df.head(n)
+
+    labels_col = df.columns[0]
+    values_col = df.columns[1]
+
+    labels = df[labels_col]
+    values = pd.to_numeric(df[values_col])
+
+    fig, ax = plt.subplots()
+    ax.barh(labels, values)
+    ax.set_xlabel(values_col)
+    ax.set_ylabel(labels_col)
+    ax.set_title(f"Top {n} {labels_col} by {values_col}")
+    plt.show()
+
+    return None
