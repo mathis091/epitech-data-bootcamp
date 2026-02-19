@@ -19,8 +19,10 @@ def tarzan(
     for _ in range(n):
         soup = get_html(url)
 
-        title = scrape_title(url)
-        titles.append(title)
+        if soup.title:
+            titles.append(soup.title.get_text().strip())
+        else:
+            break
 
         content = soup.find("div", id="mw-content-text")
 
