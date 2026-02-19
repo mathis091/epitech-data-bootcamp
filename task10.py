@@ -70,4 +70,4 @@ def scrape_books_details(category_url):
         else:
             url = None
 
-    return json.dumps(books, indent=4)
+    return json.dumps(books)
