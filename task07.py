@@ -35,6 +35,3 @@ def tarzan(
         url = random.choice(links)
 
     return titles
-
-titles = tarzan("https://en.wikipedia.org/wiki/Web_scraping", 5, seed=42)
-print(titles)
