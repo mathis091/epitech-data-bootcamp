@@ -1,4 +1,3 @@
-from bs4 import BeautifulSoup
 import json
 from task01 import get_html
 
@@ -72,7 +71,3 @@ def scrape_books_details(category_url):
             url = None
 
     return json.dumps(books, indent=4)
-
-root = 'https://books.toscrape.com/catalogue/category/books/'
-con = scrape_books_details(f'{root}contemporary_38/index.html')
-print(json.dumps(json.loads(con)[-1], indent=2))
