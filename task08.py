@@ -1,41 +1,45 @@
+import requests
+
+from bs4 import BeautifulSoup
+from task01 import get_html
+import io
+
 import pandas as pd
 import matplotlib.pyplot as plt
-from io import StringIO
 
-from task01 import get_html
 
-def wiki_table_to_df(url):
-    soup = get_html(url)
-    table = soup.find("table", class_="wikitable")
 
-    df = pd.read_html(StringIO(str(table)))[0]
-
-    for col in ["Rank", "rank"]:
-        if col in df.columns:
-            df = df.drop(columns=col)
-
+def wiki_table_to_df(url: str):
+    soup=get_html(url)
+    
+    table=soup.find("table", {"class": "wikitable"})
+ 
+    dfs=pd.read_html(io.StringIO(str(table)))
+    df=dfs[0]
+    
+    for c in ["Rank", "rank"]:
+        if c in df.columns:
+            df=df.drop(columns=[c])
+  
     return df
 
-def wiki_chart(url, n = 5):
-    if n <= 0:
-        raise ValueError("n must be a positive integer")
+def wiki_chart(url:str, n: int = 5) -> None:
+    assert n>0
+    df=wiki_table_to_df(url)
+    
+    
+    df_subset=df.head(n)
 
+    ylabels = df_subset.iloc[:, 0].astype(str)      
+    xvalues = pd.to_numeric(df_subset.iloc[:, 1], errors='coerce')  
 
-    df = wiki_table_to_df(url)
-    df = df.head(n)
-
-    labels_col = df.columns[0]
-    values_col = df.columns[1]
-
-    labels = df[labels_col].astype(str)
-    values = pd.to_numeric(df[values_col], errors="coerce")
-
-    fig, ax = plt.subplots()
-    ax.barh(labels, values)
-    ax.set_xlabel(values_col)
-    ax.set_title(f"Top {n} {labels_col} by {values_col}")
+    
+    plt.figure(figsize=(10, 6))
+    plt.barh(ylabels, xvalues)
+    plt.gca().invert_yaxis()
+    plt.tight_layout()
+    
     plt.show()
-
+   
     plt.close()
-
     return None
