@@ -13,7 +13,7 @@ def get_html(
 
     last_exeption = None
 
-    for attemps in range(retries):
+    for attemps in range(retries + 1):
         try:
             response = requests.get(url, headers=headers, timeout=timeout)
             response.raise_for_status()
