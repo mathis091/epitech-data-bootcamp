@@ -1,0 +1,26 @@
+{
+    "transactions": [
+        {
+            "category": "income",
+            "values": [
+                1,
+                42.08,
+                2
+            ]
+        },
+        {
+            "category": "new_category",
+            "values": [
+                230,
+                12.5,
+                -60
+            ]
+        },
+        {
+            "category": "transportation",
+            "values": [
+                -1
+            ]
+        }
+    ]
+}
